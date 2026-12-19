@@ -2,7 +2,7 @@
 
 A small Node HTTP service for Desearch web search, packaged for Railway. Uses Node's built-in HTTP server with no dependencies.
 
-About Desearch: AI search, X search and web search for AI agents, plus page extraction and X data tools.
+About Desearch: web search and X search for AI agents, plus page extraction and X data tools.
 
 ## Install
 
@@ -38,7 +38,7 @@ curl 'http://localhost:3000/health'
 curl 'http://localhost:3000/search?q=bittensor&num=3'
 ```
 
-`GET /health` returns `{"status":"ok"}` without contacting Desearch. `GET /search` requires a nonempty `q`; `num` is a positive integer and defaults to 10. It calls `GET https://api.desearch.ai/web` with `query` and `num` and authenticates using only an `Authorization: Bearer` header.
+`GET /health` returns `{"status":"ok"}` without contacting Desearch. `GET /search` requires a nonempty `q`. The optional `num` must be a positive integer; the service passes it on to the API unchanged (10 when omitted). The API decides how many results it returns, so the count can differ from `num`. It calls `GET https://api.desearch.ai/web` with `query` and `num` and authenticates using only an `Authorization: Bearer` header.
 
 Successful responses preserve the provider JSON, including this result structure:
 

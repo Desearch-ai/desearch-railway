@@ -6,7 +6,7 @@ Desearch Web Search API
 
 A small Node HTTP service that exposes Desearch web search through a JSON endpoint. Includes a Docker build and a health endpoint for Railway.
 
-About Desearch: AI search, X search and web search for AI agents, plus page extraction and X data tools.
+About Desearch: web search and X search for AI agents, plus page extraction and X data tools.
 
 ## Required variables
 
