@@ -22,7 +22,7 @@ npm test
 
 Tests start local HTTP servers and mock the upstream fetch. They require no API key or external network.
 
-With `DESEARCH_API_KEY` set, run one actual search for `bittensor` with `num=3`:
+With `DESEARCH_API_KEY` set, run one actual search for `bittensor`:
 
 ```sh
 npm run live
@@ -35,10 +35,10 @@ The live check starts a server on a random local port, calls `/search`, prints t
 ```sh
 npm start
 curl 'http://localhost:3000/health'
-curl 'http://localhost:3000/search?q=bittensor&num=3'
+curl 'http://localhost:3000/search?q=bittensor'
 ```
 
-`GET /health` returns `{"status":"ok"}` without contacting Desearch. `GET /search` requires a nonempty `q`. The optional `num` must be a positive integer; the service passes it on to the API unchanged (10 when omitted). The API decides how many results it returns, so the count can differ from `num`. It calls `GET https://api.desearch.ai/web` with `query` and `num` and authenticates using only an `Authorization: Bearer` header.
+`GET /health` returns `{"status":"ok"}` without contacting Desearch. `GET /search` requires a nonempty `q`. It calls `GET https://api.desearch.ai/web` with your query and authenticates using only an `Authorization: Bearer` header. Each call returns up to 20 results, and a call can return fewer. To show fewer, slice the `data` array in your client. This service does not page through further results. An optional `num` must be a positive integer if you send it, but it does not change the number of results.
 
 Successful responses preserve the provider JSON, including this result structure:
 
@@ -55,7 +55,7 @@ The public search endpoint uses your configured key for every request. Control a
 1. Put this source in a repository you control.
 2. Create a Railway project from that repository. The included `railway.json` selects the Dockerfile and `/health` health check.
 3. Add the required `DESEARCH_API_KEY` service variable in Railway. Railway supplies `PORT`; an override is optional.
-4. Deploy the service and generate a public domain. Verify `/health` and `/search?q=bittensor&num=3`.
+4. Deploy the service and generate a public domain. Verify `/health` and `/search?q=bittensor`.
 5. Create a Railway template from the configured project. Use the name, description, and variable documentation in `template.md`. Mark `DESEARCH_API_KEY` as required input and keep your own value out of template defaults.
 6. Review the template configuration, test a deployment from it, then submit its listing through Railway's template publishing flow.
 
